@@ -1,0 +1,36 @@
+.save-generated-dialog {
+  width: min(400px, calc(100vw - 32px));
+  border: 1px solid rgb(128 128 128 / 20%);
+  border-radius: 12px;
+  padding: 24px;
+  color: #141414;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 20%);
+}
+.save-generated-dialog::backdrop { background: rgb(0 0 0 / 40%); }
+:root[data-theme=dark] .save-generated-dialog { color: #f2f2f2; background: #292929; }
+.save-generated-dialog form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.save-generated-dialog h2 { margin: 0 0 4px; font-size: 18px; }
+.save-generated-dialog label { font-size: 14px; }
+.save-generated-dialog input {
+  height: 36px; padding: 0 10px; border-radius: 6px;
+  border: 1px solid rgb(128 128 128 / 45%);
+  color: inherit; background: transparent;
+}
+.save-generated-dialog p { color: #d64545; margin: 0; font-size: 13px; }
+.save-generated-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.save-generated-actions button { border: 0; border-radius: 6px; padding: 8px 14px; }
+.save-generated-actions button[type=submit] { background: #165dff; color: #fff; }
+.generated-page { padding: 28px; max-width: 900px; }
+.generated-page h1 { font-size: 20px; margin: 0 0 8px; overflow-wrap: anywhere; }
+.generated-notice { color: rgb(128 128 128); font-size: 13px; margin: 0 0 20px; }
+.generated-prompt { font-size: 15px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.save-generated-trigger {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  height: 28px; padding: 4px 8px; border: 0; border-radius: 4px;
+  color: inherit; background: transparent; font-size: 13px;
+}
+.save-generated-trigger:hover { background: rgb(128 128 128 / 12%); }
+@media (max-width: 767px) {
+  .save-generated-trigger span { display: none; }
+}

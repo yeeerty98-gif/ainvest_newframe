@@ -1,0 +1,152 @@
+.shell-left-panel .shell-panel-body:has(> .aime-composer) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 16px;
+  overflow: hidden;
+}
+.aime-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.aime-message {
+  width: fit-content;
+  max-width: 85%;
+  margin: 12px 0 12px auto;
+  padding: 10px 14px;
+  background: rgb(128 128 128 / 15%);
+  border-radius: 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.aime-composer {
+  margin: 0;
+  --attach-bg: #f2f2f2;
+  --mode-bg: #f7f7f7;
+  --placeholder: rgb(0 0 0 / 40%);
+  --outline: rgb(0 0 0 / 14%);
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  gap: 12px;
+  padding: 12px 12px 16px;
+  border-radius: 16px;
+  background: var(--atom-color-foreground-layer1, #fff);
+  color: black;
+  box-shadow: inset 0 0 0 .5px var(--outline), 0 6px 15px #0000000a;
+}
+:root[data-theme=dark] .aime-composer {
+  background: var(--atom-color-foreground-layer1, #171717);
+  --attach-bg: var(--atom-color-foreground-layer1_2, #292929);
+  --mode-bg: var(--atom-color-background-web, #1f1f1f);
+  --placeholder: rgb(255 255 255 / 40%);
+  --outline: rgb(255 255 255 / 14%);
+  color: white;
+}
+.aime-composer textarea {
+  field-sizing: content;
+  width: 100%;
+  min-height: 44px;
+  max-height: min(22vh, 154px);
+  resize: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  outline: none;
+  color: inherit;
+  font-family: system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+}
+.aime-composer textarea::placeholder {
+  font: inherit;
+  color: var(--placeholder);
+}
+.aime-composer-tools, .aime-mode, .aime-composer button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aime-composer button {
+  border: 0;
+  border-radius: 24px;
+  padding: 8px;
+  color: inherit;
+  background: var(--attach-bg);
+}
+.aime-attach { margin-right: auto; }
+.aime-composer .aime-send { padding: 0; background: transparent; }
+.aime-send:disabled { cursor: default; }
+:root[data-theme=dark] .aime-send:disabled img { filter: brightness(.65) contrast(1.6); }
+.aime-send:enabled { box-shadow: 0 0 0 1px rgb(0 0 0 / 14%); }
+.aime-send:enabled img { filter: brightness(.6) contrast(8); }
+:root[data-theme=dark] .aime-send:enabled img { filter: brightness(.6) contrast(8) invert(1); }
+.aime-mode {
+  position: relative;
+  background: var(--mode-bg);
+  gap: 4px;
+  padding: 6px 8px 6px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  border-radius: 24px;
+}
+.aime-mode select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.aime-mode:has(select:focus-visible):not(:hover) { outline: 1px solid currentColor; }
+.aime-composer button:enabled:hover, .aime-mode:hover { filter: brightness(.92); }
+:root[data-theme=dark] :is(.aime-mode, .aime-attach) img { filter: invert(1); }
+.aime-attachments { max-height: 72px; overflow: auto; }
+.aime-attachments button { max-width: 100%; }
+.aime-attachments span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.aime-exchange { display: flow-root; }
+.aime-answer { margin: 18px 0 20px; color: inherit; font-size: 14px; line-height: 1.55; }
+.aime-answer p { margin: 8px 0 12px; white-space: pre-wrap; }
+.aime-dashboard-link {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px;
+  border: 1px solid rgb(128 128 128 / 22%); border-radius: 10px;
+  background: transparent; color: inherit; text-align: left;
+}
+.aime-dashboard-link:hover { background: rgb(128 128 128 / 10%); }
+.aime-dashboard-icon { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 7px; background: rgb(51 113 255 / 12%); color: #3371ff; font-size: 20px; }
+.aime-dashboard-link strong, .aime-dashboard-link small { display: block; }
+.aime-dashboard-link strong { font-size: 13px; overflow-wrap: anywhere; }
+.aime-dashboard-link small { color: rgb(128 128 128); margin-top: 2px; font-size: 12px; }
+.aime-dashboard-arrow { margin-left: auto; font-size: 24px; color: rgb(128 128 128); }
+.demo-mode-control { position: fixed; right: 20px; bottom: 20px; z-index: 1200; }
+.demo-mode-trigger, .demo-mode-menu button {
+  border: 1px solid rgb(128 128 128 / 25%); border-radius: 6px;
+  padding: 9px 14px; background: #fff; color: #222; font-size: 13px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 15%);
+}
+.demo-mode-menu { position: absolute; bottom: calc(100% + 6px); right: 0; min-width: 120px; }
+.demo-mode-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+:root[data-theme=dark] .demo-mode-trigger, :root[data-theme=dark] .demo-mode-menu button { background: #333; color: #fff; }
+@media (max-width: 767px) { .demo-mode-control { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+.aime-thinking { position: relative; height: 22px; overflow: hidden; margin-top: 8px; font-size: 14px; }
+.aime-thinking-track { transition: transform 420ms cubic-bezier(.22, 1, .36, 1); }
+.aime-thinking-stage {
+  display: block;
+  height: 22px;
+  line-height: 22px;
+  background: linear-gradient(110deg, #777 25%, #b4b4b4 45%, #555 50%, #b4b4b4 55%, #777 75%);
+  background-size: 220% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: aime-stage-shimmer 2s linear infinite;
+}
+:root[data-theme=dark] .aime-thinking-stage {
+  background-image: linear-gradient(110deg, #888 25%, #ddd 45%, #fff 50%, #ddd 55%, #888 75%);
+}
+@keyframes aime-stage-shimmer { from { background-position: 150% 0; } to { background-position: -150% 0; } }
+.aime-answer-text span { opacity: 0; animation: aime-answer-fade 240ms ease-out forwards; }
+@keyframes aime-answer-fade { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .aime-thinking-track { transition: none; }
+  .aime-thinking-stage { animation: none; color: #777; background: none; }
+  :root[data-theme=dark] .aime-thinking-stage { color: #aaa; }
+  .aime-answer-text span { animation: none; opacity: 1; }
+}

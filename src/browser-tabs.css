@@ -1,0 +1,143 @@
+.shell-header:has(.browser-tabs) {
+  height: 44px;
+  --tab-surface: #ececec;
+  --tab-secondary: var(--atom-color-text-secondary, rgb(0 0 0 / 60%));
+  --tab-line: rgb(0 0 0 / 14%);
+  --tab-hover: rgb(0 0 0 / 6%);
+  padding-block: 0;
+  padding-left: 8px;
+  box-shadow: inset 0 -1px var(--atom-color-divider-level3, rgba(0, 0, 0, 0.05));
+}
+:root[data-theme=dark] .shell-header:has(.browser-tabs) {
+  --tab-surface: #343434;
+  --tab-secondary: var(--atom-color-text-secondary, rgb(255 255 255 / 60%));
+  --tab-line: rgb(255 255 255 / 16%);
+  --tab-hover: rgb(255 255 255 / 9%);
+  box-shadow: inset 0 -1px var(--atom-color-divider-level3, rgba(255, 255, 255, 0.07));
+}
+.shell-header-left:has(.browser-tabs) { height: 100%; }
+.browser-tabs, .browser-tab-group, .browser-tab-list, .browser-tab, .browser-tab-select {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.browser-tabs { width: 100%; height: 100%; gap: 2px; user-select: none; }
+.browser-tab-group { height: 100%; }
+.browser-tab-list {
+  position: relative;
+  gap: 2px;
+  height: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-inline: 6px;
+  scroll-padding-inline: 6px;
+  overscroll-behavior-x: contain;
+}
+.browser-tab-list::-webkit-scrollbar { display: none; }
+.browser-tab {
+  position: relative;
+  flex: 0 1 190px;
+  width: 190px;
+  min-width: min(126px, 100%);
+  height: 28px;
+  padding-right: 7px;
+  border-radius: 4px;
+  color: var(--tab-secondary);
+}
+.browser-tab[data-active=false]:hover { background: var(--tab-hover); }
+.browser-tab[data-active=false]:not(:hover) + .browser-tab[data-active=false]:not(:hover)::before,
+.browser-tab-group:has(.browser-tab:first-child[data-active=false]:not(:hover)) > .browser-tab-home[aria-selected=false]:not(:hover)::after,
+.browser-tab-add::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 18px;
+  border-left: 1px solid var(--tab-line);
+}
+.browser-tab::before { left: -1px; }
+.browser-tab[data-active=true] {
+  z-index: 1;
+  color: inherit;
+  background: var(--tab-surface);
+}
+:root[data-theme=dark] .browser-tab[data-active=true] {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+.browser-tabs button, .new-tab-page button {
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  color: inherit;
+}
+.browser-tabs button:focus-visible { outline: 2px solid #548bff; outline-offset: -2px; }
+.browser-tabs .browser-tab-home {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 4px;
+  color: var(--tab-secondary);
+}
+.browser-tabs .browser-tab-home::after { left: calc(100% + 2px); }
+.browser-tabs .browser-tab-home:hover { background: var(--tab-hover); }
+.browser-tabs .browser-tab-home[aria-selected=true] {
+  color: inherit;
+  background: var(--tab-surface);
+}
+.browser-tab-select {
+  height: 100%;
+  flex: 1;
+  padding: 0 6px 0 12px;
+  border-radius: inherit;
+}
+.browser-tab-select span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab-page-icon { flex: none; }
+.new-tab-page .tab-page-icon[data-page="market"] { color: #4285ff; }
+.new-tab-page .tab-page-icon[data-page="scanner"] { color: #19b292; }
+.new-tab-page .tab-page-icon[data-page="screener"] { color: #9773f7; }
+.browser-tab-close, .browser-tab-add {
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.browser-tab-close { border-radius: 50%; width: 20px; height: 20px; }
+.browser-tab[data-active=false]:not(:hover):not(:focus-within) .browser-tab-close {
+  visibility: hidden;
+}
+.browser-tab-add { position: relative; width: 28px; height: 28px; border-radius: 4px; }
+.browser-tabs .browser-tab-add,
+.browser-tabs .browser-tab-close { color: var(--tab-secondary); }
+.browser-tab-add::before { left: -4px; }
+.browser-tab-group:has(.browser-tab-list:empty, .browser-tab:last-child:is([data-active=true], :hover)) + .browser-tab-add::before {
+  visibility: hidden;
+}
+.browser-tabs .browser-tab-close:hover, .browser-tabs .browser-tab-add:hover {
+  background: var(--tab-hover);
+}
+.new-tab-page { max-width: 760px; margin: 8vh auto; padding: 0 24px 52px; }
+.new-tab-page h2 { font-size: 18px; margin: 0 0 20px; }
+.new-tab-page > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; }
+.new-tab-page button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 8px;
+}
+.new-tab-page button:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+@container center (max-width: 540px) {
+  .shell-header:has(.browser-tabs) { gap: 4px; padding-right: 6px; }
+  .browser-tab { padding-right: 3px; }
+  .new-tab-page { padding-bottom: calc(130px + env(safe-area-inset-bottom)); }
+  .browser-tab-select { padding-left: 6px; }
+  .browser-tab-list { padding-inline: 3px; }
+  .browser-tab-add { width: 24px; }
+  .shell-header:has(.browser-tabs) .shell-header-right { gap: 4px; }
+}

@@ -1,0 +1,7 @@
+.news-demo { padding: 28px; max-width: 900px; }
+.news-demo-header { display: flex; align-items: center; gap: 10px; }
+.news-demo-header h1 { margin: 0; font-size: 20px; }
+.news-demo-header span, .news-demo-subtitle, .news-demo-result small { font-size: 13px; color: #888; }
+.news-demo-subtitle { margin: 8px 0 20px; }
+.news-demo-result { padding: 16px; border: 1px solid rgb(128 128 128 / 20%); border-radius: 8px; }
+.news-demo-result p { margin: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }

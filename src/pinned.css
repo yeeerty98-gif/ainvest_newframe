@@ -1,0 +1,19 @@
+.pinned-section {
+  flex: 1 1 auto;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+}
+.pinned-section .sidebar-section-heading { padding-inline: 10px; }
+.pinned-list { position: relative; min-height: 0; overflow-y: auto; scrollbar-width: thin; }
+.pinned-row { touch-action: pan-y; }
+.pinned-row[data-dragging=true] { z-index: 2; background: #e2e2e2; }
+:root[data-theme=dark] .pinned-row[data-dragging=true] { background: #404040; }
+.pinned-list[data-dragging=true] { cursor: grabbing; user-select: none; }
+.pinned-item { height: 32px; min-height: 32px; padding: 6px 36px 6px 8px; cursor: pointer; }
+.pinned-item:active { cursor: grabbing; }
+.pinned-list[data-dragging=true] .pinned-item { cursor: grabbing; }
+.pinned-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pinned-rename { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 8px; }
+.pinned-rename input { min-width: 0; width: 100%; border: 1px solid #548bff; border-radius: 4px; background: transparent; color: inherit; font: inherit; padding: 2px 4px; outline: none; }

@@ -1,0 +1,11 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="tab-bar-news-bold__tab-bar-news-bold__mask0_3029_81073" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<path d="M24 0V24H0V0H24Z" fill="white"/>
+</mask>
+<g mask="url(#tab-bar-news-bold__tab-bar-news-bold__mask0_3029_81073)">
+
+</g>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M15 4H4V16C4 18.2091 5.79086 20 8 20H15.3368C15.3153 19.9546 15.2947 19.9088 15.275 19.8624C15.0979 19.4436 15 18.9832 15 18.5V4ZM18.5 20C19.3284 20 20 19.3284 20 18.5V11H17V18.5C17 19.3284 17.6716 20 18.5 20ZM8 22C4.68629 22 2 19.3137 2 16V4C2 2.89543 2.89543 2 4 2H15C16.1046 2 17 2.89543 17 4V9H20C21.1046 9 22 9.89543 22 11V18.5C22 20.4326 20.4336 21.9994 18.5011 22H18.5H8Z" fill="currentColor"/>
+<path d="M6 9H13" stroke="currentColor" stroke-width="2"/>
+<path d="M6 13H11" stroke="currentColor" stroke-width="2"/>
+</svg>
